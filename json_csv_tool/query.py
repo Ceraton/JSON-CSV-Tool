@@ -1,7 +1,6 @@
 from converter import json_to_csv, csv_to_json, json_to_dict, csv_to_dict
 import json
 import csv
-import re
 from enum import Enum
 
 
@@ -17,7 +16,6 @@ class Operators(Enum):
 
 
 class Flags(Enum):
-    SAVE = "save"
     EXIT = "exit"
     HELP = "help"
     WHERE = "where"
@@ -26,15 +24,6 @@ class Flags(Enum):
     LIMIT = "limit"
     COUNT = "count"
     SORT = "sort"
-
-
-# Checklist:
-# Accept query from user
-# Support useful operators
-# Loop through the records
-# Handle type mismatches
-# Return and optionally save results
-# Handle edge cases
 
 
 def query(
@@ -54,24 +43,47 @@ def query(
             raise ValueError("Invalid file format or unsupported file type")
 
         match condition:
-            case Flags.SAVE | Flags.OUTPUT:
-                for item in data:
-                    if item.endswith(".json"):
-                        json_to_csv(item, output_path)
-                    elif item.endswith(".csv"):
-                        csv_to_json(item, output_path)
-                    else:
-                        raise ValueError("Invalid file format")
             case Flags.EXIT:
                 return
             case Flags.HELP:
-                print(
-                    "Commands: save, exit, help, where, output, format, limit, count, sort"
-                )
+                print("Commands: exit, help, where, output, format, limit, count, sort")
             case Flags.WHERE:
-                pass
+                field, operator, value = parse_condition(condition)
+                data = filter_data(data, field, operator, value)
+            case Flags.OUTPUT:
+                if not output_path:
+                    raise ValueError("An output_path is required.")
+
+                # Determine format from path if not provided
+                out_format = format
+                if not out_format:
+                    if output_path.endswith(".csv"):
+                        out_format = "csv"
+                    elif output_path.endswith(".json"):
+                        out_format = "json"
+                    else:
+                        raise ValueError("Format must be 'json' or 'csv'.")
+
+                if out_format == "json":
+                    with open(output_path, "w", encoding="utf-8") as f:
+                        json.dump(data, f, indent=4)
+                elif out_format == "csv":
+                    if data:
+                        # Flatten nesting if needed (simplified)
+                        all_keys = set()
+                        for item in data:
+                            all_keys.update(item.keys())
+                        with open(output_path, "w", newline="", encoding="utf-8") as f:
+                            writer = csv.DictWriter(f, fieldnames=list(all_keys))
+                            writer.writeheader()
+                            writer.writerows(data)
             case Flags.FORMAT:
-                pass
+                if format == "json":
+                    csv_to_json(file_path, output_path)
+                elif format == "csv":
+                    json_to_csv(file_path, output_path)
+                else:
+                    raise ValueError("Invalid format")
             case Flags.LIMIT:
                 pass
             case Flags.COUNT:
@@ -99,7 +111,7 @@ def parse_condition(condition: str):
     return field, operator, value
 
 
-def filter_data(data: list[dict], field, operator, value):
+def filter_data(data: list[dict], field, operator: Operators, value):
     filtered_data = []
     for item in data:
         if item.get(field) != value:
