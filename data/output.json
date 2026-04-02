@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "name": "Alice Smith",
+        "role": "Engineer",
+        "department": "IT",
+        "salary": 85000,
+        "active": true,
+        "join_date": "2021-05-15"
+    },
+    {
+        "id": 2,
+        "name": "Bob Johnson",
+        "role": "Manager",
+        "department": "Sales",
+        "salary": 95000,
+        "active": true,
+        "join_date": "2019-11-01"
+    },
+    {
+        "id": 3,
+        "name": "Charlie Brown",
+        "role": "Analyst",
+        "department": "Finance",
+        "salary": 65000,
+        "active": false,
+        "join_date": "2022-03-20"
+    },
+    {
+        "id": 4,
+        "name": "Diana Prince",
+        "role": "Director",
+        "department": "HR",
+        "salary": 120000,
+        "active": true,
+        "join_date": "2018-08-10"
+    },
+    {
+        "id": 5,
+        "name": "Evan Wright",
+        "role": "Engineer",
+        "department": "IT",
+        "salary": 82000,
+        "active": true,
+        "join_date": "2023-01-05"
+    },
+    {
+        "id": 6,
+        "name": "Fiona Gallagher",
+        "role": "Intern",
+        "department": "Marketing",
+        "salary": 35000,
+        "active": false,
+        "join_date": "2023-06-01"
+    }
+]

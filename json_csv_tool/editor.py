@@ -1,5 +1,5 @@
 import json
-from .converter import json_to_csv, csv_to_json
+import csv
 from .query import parse_condition, filter_data
 
 
@@ -71,7 +71,7 @@ def get(data: list[dict], item: dict):
     return data[data.index(item)]
 
 
-def list(data: list[dict]):
+def list_all(data: list[dict]):
     return data
 
 
@@ -82,9 +82,17 @@ def clear(data: list[dict]):
 
 def save(data: list[dict], file_path: str):
     if file_path.endswith(".json"):
-        json_to_csv(data, file_path)
+        with open(file_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4)
     elif file_path.endswith(".csv"):
-        csv_to_json(data, file_path)
+        if data:
+            all_keys = set()
+            for item in data:
+                all_keys.update(item.keys())
+            with open(file_path, "w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=list(all_keys))
+                writer.writeheader()
+                writer.writerows(data)
     else:
         raise ValueError("Invalid file format")
 

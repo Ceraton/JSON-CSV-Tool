@@ -1,0 +1,7 @@
+id,name,role,department,salary,active,join_date
+1,Alice Smith,Engineer,IT,85000,true,2021-05-15
+2,Bob Johnson,Manager,Sales,95000,true,2019-11-01
+3,Charlie Brown,Analyst,Finance,65000,false,2022-03-20
+4,Diana Prince,Director,HR,120000,true,2018-08-10
+5,Evan Wright,Engineer,IT,82000,true,2023-01-05
+6,Fiona Gallagher,Intern,Marketing,35000,false,2023-06-01

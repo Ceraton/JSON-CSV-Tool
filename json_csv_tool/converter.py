@@ -58,19 +58,19 @@ def json_to_csv(json_input: str, csv_output: str):
         else:
             data = [data]
 
-        all_keys = set()
-        for item in data:
-            if isinstance(item, dict):
-                all_keys.update(item.keys())
-
         # flatten nested JSON
         for item in data:
             if isinstance(item, dict):
-                for key, value in item.items():
+                for key, value in list(item.items()):
                     if isinstance(value, dict):
                         for sub_key, sub_value in value.items():
                             item[f"{key}_{sub_key}"] = sub_value
                         del item[key]
+
+        all_keys = set()
+        for item in data:
+            if isinstance(item, dict):
+                all_keys.update(item.keys())
     # Exceptions
     except FileNotFoundError:
         raise FileNotFoundError("JSON file not found")
